@@ -35,7 +35,11 @@
    - On deployment, `.cpanel.yml` automatically copies:
      - `Bandarban-Night-Ride.html` → `/home/thoughts/bandarban.thoughtsit.com/index.html`
      - `.htaccess` → `/home/thoughts/bandarban.thoughtsit.com/.htaccess`
-   - Automatic sync trigger: cPanel Cron / Webhook (configured in cPanel to pull from `origin/main` and run `uapi VersionControlDeployment create` / `.cpanel.yml` deploy whenever new commits land on GitHub, OR instant deploy via cPanel → **Git™ Version Control → Manage → Pull or Deploy → Update from Remote & Deploy HEAD Commit**).
+   - **Active Auto-Deploy Cron (`* * * * *` — Once Per Minute in cPanel Cron Jobs):**
+     ```bash
+     PATH=/usr/local/cpanel/3rdparty/bin:/usr/local/bin:/usr/bin:/bin; cd /home/thoughts/repositories/bandarban-night-ride && git fetch -q origin main && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ] && git reset -q --hard origin/main && cp -f Bandarban-Night-Ride.html /home/thoughts/bandarban.thoughtsit.com/index.html && cp -f .htaccess /home/thoughts/bandarban.thoughtsit.com/.htaccess >/dev/null 2>&1
+     ```
+     Every `git push origin main` automatically updates `https://bandarban.thoughtsit.com/` within ~60 seconds (or immediately via cPanel → **Git™ Version Control → Manage → Pull or Deploy → Update from Remote & Deploy HEAD Commit**).
 
 ---
 
