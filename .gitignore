@@ -1,0 +1,11 @@
+# Ignore everything in outputs/ by default so 1.1 GB of local MP4 recordings/zips are never committed
+*
+
+# Whitelist ONLY the deployable Bandarban Night Ride app, cPanel/GitHub deploy configs, and docs
+!.gitignore
+!.htaccess
+!.cpanel.yml
+!.github/
+!.github/**
+!READ-GITHUB.md
+!Bandarban-Night-Ride.html

@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/thoughts/bandarban.thoughtsit.com/
+    - /bin/mkdir -p "${DEPLOYPATH}"
+    - /bin/cp -f Bandarban-Night-Ride.html "${DEPLOYPATH}index.html"
+    - /bin/cp -f .htaccess "${DEPLOYPATH}.htaccess"
