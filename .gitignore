@@ -1,7 +1,7 @@
 # Ignore everything in outputs/ by default so 1.1 GB of local MP4 recordings/zips are never committed
 *
 
-# Whitelist ONLY the deployable Bandarban Night Ride app, cPanel/GitHub deploy configs, and docs
+# Whitelist ONLY the deployable Bandarban Night Ride app, Android Capacitor wrapper, CI/CD & docs
 !.gitignore
 !.htaccess
 !.cpanel.yml
@@ -9,3 +9,16 @@
 !.github/**
 !READ-GITHUB.md
 !Bandarban-Night-Ride.html
+!android-app/
+!android-app/**
+
+# Exclude generated/build/large duplicate folders inside android-app/
+android-app/node_modules/
+android-app/www/
+android-app/android/.gradle/
+android-app/android/build/
+android-app/android/app/build/
+android-app/android/app/src/main/assets/public/
+android-app/android/local.properties
+android-app/android/capacitor-cordova-android-plugins/
+android-app/package-lock.json

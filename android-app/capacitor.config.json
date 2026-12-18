@@ -1,0 +1,11 @@
+{
+  "appId": "com.thoughtsit.bandarbannightride",
+  "appName": "Bandarban Night Ride",
+  "webDir": "www",
+  "backgroundColor": "#050b0f",
+  "android": {
+    "backgroundColor": "#050b0f",
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

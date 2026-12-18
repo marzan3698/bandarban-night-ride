@@ -1,0 +1,68 @@
+name: Build Android APK (Bandarban Night Ride)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Bandarban-Night-Ride.html'
+      - 'android-app/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 21 (required for Capacitor 7 / AGP 8)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install Capacitor & bundle offline Bandarban-Night-Ride.html
+        working-directory: android-app
+        run: |
+          npm install --no-audit --no-fund
+          mkdir -p www
+          cp ../Bandarban-Night-Ride.html www/index.html
+          npx cap sync android
+
+      - name: Build signed Debug APK (installable directly on Android)
+        working-directory: android-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../../Bandarban-Night-Ride.apk
+
+      - name: Upload APK Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bandarban-Night-Ride-APK
+          path: Bandarban-Night-Ride.apk
+          retention-days: 30
+
+      - name: Publish Direct Download APK Release (apk-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-latest"
+          NOTES="Offline Fullscreen Landscape Android APK for Bandarban Night Ride (Fast Mobile HD Shaders, Gyro Tilt-to-Lean Steering, Cloned Traffic & Ignition). Commit: ${GITHUB_SHA::7}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Bandarban-Night-Ride.apk --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" Bandarban-Night-Ride.apk --title "Bandarban Night Ride — Latest Android APK" --notes "$NOTES"
+          fi

@@ -13,6 +13,8 @@
 | **GitHub Repository** | `https://github.com/marzan3698/bandarban-night-ride.git` |
 | **Default Branch** | `main` |
 | **Live Production URL** | `https://bandarban.thoughtsit.com/` |
+| **Android APK Direct Download** | `https://github.com/marzan3698/bandarban-night-ride/releases/download/apk-latest/Bandarban-Night-Ride.apk` |
+| **Android App Project** | `android-app/` (Capacitor 7, Landscape Immersive Fullscreen, Offline Bundle) |
 | **cPanel Host / User** | `thoughtsit.com:2083` (`thoughts`) |
 | **cPanel Git Repo Path** | `/home/thoughts/repositories/bandarban-night-ride` |
 | **cPanel Live Document Root** | `/home/thoughts/bandarban.thoughtsit.com/` |
@@ -40,6 +42,8 @@
      PATH=/usr/local/cpanel/3rdparty/bin:/usr/local/bin:/usr/bin:/bin; cd /home/thoughts/repositories/bandarban-night-ride && git fetch -q origin main && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ] && git reset -q --hard origin/main && cp -f Bandarban-Night-Ride.html /home/thoughts/bandarban.thoughtsit.com/index.html && cp -f .htaccess /home/thoughts/bandarban.thoughtsit.com/.htaccess >/dev/null 2>&1
      ```
      Every `git push origin main` automatically updates `https://bandarban.thoughtsit.com/` within ~60 seconds (or immediately via cPanel → **Git™ Version Control → Manage → Pull or Deploy → Update from Remote & Deploy HEAD Commit**).
+4. **Automatic Android APK Build (`.github/workflows/build-apk.yml`):**
+   - Every `git push origin main` that touches `Bandarban-Night-Ride.html` or `android-app/**` automatically compiles a fresh offline fullscreen landscape **`Bandarban-Night-Ride.apk`** in GitHub Actions and publishes it to the `apk-latest` release (`https://github.com/marzan3698/bandarban-night-ride/releases/download/apk-latest/Bandarban-Night-Ride.apk`).
 
 ---
 
